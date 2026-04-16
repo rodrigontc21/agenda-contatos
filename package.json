@@ -1,0 +1,12 @@
+{
+  "name": "agenda-contatos-rodrigo-vieira",
+  "version": "1.0.0",
+  "description": "Agenda telefônica com persistência em localStorage",
+  "main": "main.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "author": "Rodrigo Vieira",
+  "license": "ISC"
+}

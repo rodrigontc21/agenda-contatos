@@ -3,6 +3,7 @@ import { Contato } from '../model/Contato.mjs';
 
 const service = new AgendaService();
 
+// monta a tabela com os contatos salvos
 export function renderContatos() {
   const tbody = document.getElementById('tbl-contatos');
   const lista = service.getContatos();
@@ -23,6 +24,7 @@ export function renderContatos() {
 }
 
 export function salvarContato(form) {
+  // FormData pega os dados do formulario, o fromEntries transforma em objeto
   const dados = Object.fromEntries(new FormData(form));
 
   if (!dados.nome?.trim() || !dados.telefone?.trim()) {
@@ -36,6 +38,7 @@ export function salvarContato(form) {
   }
 
   if (dados.email?.trim()) {
+    // verifica se o email ja existe antes de salvar
     const emailExiste = service.getContatos().some(c => c.email === dados.email.trim());
     if (emailExiste) {
       mostrarAlerta('Este e-mail já está cadastrado.', 'danger');
@@ -56,6 +59,7 @@ export function excluirContato(id) {
   renderContatos();
 }
 
+// exibe um alerta na tela e some depois de 3 segundos
 function mostrarAlerta(msg, tipo) {
   const div = document.getElementById('alerta');
   div.className = `alert alert-${tipo}`;
